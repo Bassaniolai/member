@@ -1,0 +1,70 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-grid class="ion-text-center">
+    <ion-row>
+      <ion-col size="12">
+        <!-- Logo -->
+        <img src="assets/logo.jpeg" alt="App Logo" width="120" height="120" style="margin-top: 40px;" />
+
+        <!-- Title -->
+        <h2 style="margin-top: 20px; font-weight: bold;">User Registration</h2>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="6">
+        <form [formGroup]="registerForm" (ngSubmit)="onRegisterSubmit()" style="margin-top: 20px;">
+
+          <!-- Name -->
+          <ion-item>
+            <ion-label position="floating">Name</ion-label>
+            <ion-input type="text" formControlName="name" required></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.get('name')?.touched && registerForm.get('name')?.invalid">
+            <p class="error-message ion-text-left" style="margin-left: 10px; font-size: 0.9em;">Name is required</p>
+          </ion-text>
+
+          <!-- Email -->
+          <ion-item>
+            <ion-label position="floating">Email</ion-label>
+            <ion-input type="email" formControlName="email" required></ion-input>
+          </ion-item>
+          <ion-text color="danger"
+            *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.hasError('required')">
+            <p class="error-message ion-text-left" style="margin-left: 10px; font-size: 0.9em;">Email is required</p>
+          </ion-text>
+          <ion-text color="danger"
+            *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.hasError('email')">
+            <p class="error-message ion-text-left" style="margin-left: 10px; font-size: 0.9em;">Valid email is required
+            </p>
+          </ion-text>
+
+          <!-- Password -->
+          <ion-item>
+            <ion-label position="floating">Password</ion-label>
+            <ion-input type="password" formControlName="password" required></ion-input>
+          </ion-item>
+          <ion-text color="danger"
+            *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+            <p class="error-message ion-text-left" style="margin-left: 10px; font-size: 0.9em;">Password is required</p>
+          </ion-text>
+
+          <!-- Confirm Password -->
+          <ion-item>
+            <ion-label position="floating">Confirm Password</ion-label>
+            <ion-input type="password" formControlName="checkpassword" required></ion-input>
+          </ion-item>
+          <ion-text color="danger"
+            *ngIf="registerForm.hasError('passwordMismatch') && registerForm.get('checkpassword')?.touched">
+            <p class="error-message ion-text-left" style="margin-left: 10px; font-size: 0.9em;">Passwords must match</p>
+          </ion-text>
+
+          <!-- Submit Button -->
+          <ion-button expand="block" type="submit" [disabled]="registerForm.invalid" style="margin-top: 20px;"
+            color="primary">
+            Register
+          </ion-button>
+        </form>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

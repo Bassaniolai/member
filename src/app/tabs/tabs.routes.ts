@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { TabsPage } from './tabs.page';
+import { loginGuard } from '../login-guard';
 
 export const routes: Routes = [
   {
@@ -7,20 +8,22 @@ export const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
+        path: 'member',
         loadComponent: () =>
-          import('../tab1/tab1.page').then((m) => m.Tab1Page),
+          import('../member/member.page').then((m) => m.MemberlistPage),
+        // canActivate: [loginGuard],
       },
       {
-        path: 'tab2',
+        path: 'aboutus',
         loadComponent: () =>
-          import('../tab2/tab2.page').then((m) => m.Tab2Page),
+          import('../aboutus/aboutus.page').then((m) => m.AboutusPage),
+        // canActivate: [loginGuard],
       },
-      {
-        path: 'tab3',
-        loadComponent: () =>
-          import('../tab3/tab3.page').then((m) => m.Tab3Page),
-      },
+      // {
+      //   path: 'tab3',
+      //   loadComponent: () =>
+      //     import('../tab3/tab3.page').then((m) => m.Tab3Page),
+      // },
       {
         path: '',
         redirectTo: '/tabs/tab1',

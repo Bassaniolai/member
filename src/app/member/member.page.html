@@ -1,0 +1,162 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>memberlist</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showForm('')">
+        Add Member
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<!-- <ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">memberlist</ion-title>
+    </ion-toolbar>
+  </ion-header>
+</ion-content> -->
+
+<ion-content>
+  <!-- Member Cards -->
+  <ion-grid class="member-table">
+
+    <!-- Table Rows -->
+    <ion-row *ngFor="let member of members" class="table-row ion-align-items-center">
+      <ion-col size="3">
+        <ion-avatar>
+          <img src="https://www.un.org/pga/wp-content/uploads/sites/53/2018/09/Dummy-image-1.jpg" alt="Profile" />
+        </ion-avatar>
+      </ion-col>
+
+      <ion-col size="9">
+        {{ member.name }}<br />
+        {{ member.jobTitle }} - {{ member.departmentName }}
+        <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+      </ion-col>
+
+      <ion-col size="12">
+        <ion-row class="action-buttons ion-align-items-center ion-justify-content-around">
+          <ion-col size="3">
+            <a [href]="'tel:' + member.phone">
+              <ion-button expand="block" size="small" fill="solid" color="primary">Call</ion-button>
+            </a>
+          </ion-col>
+          <ion-col size="3">
+            <ion-button expand="block" size="small" fill="outline" color="medium"
+              (click)="showForm(member)">Edit</ion-button>
+          </ion-col>
+          <ion-col size="3">
+            <ion-button expand="block" size="small" fill="outline" color="danger"
+              (click)="deleteMember(member.id)">Delete</ion-button>
+          </ion-col>
+          <ion-col size="3">
+            <ion-button expand="block" size="small" color="secondary"
+              [routerLink]="['/tasklist', member.id, member.name]">View Task</ion-button>
+          </ion-col>
+        </ion-row>
+
+        <!-- Separator line -->
+        <div class="separator-line"></div>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+
+
+  <!-- Modal wrapper -->
+  <ion-modal [isOpen]="addFormDisplay || editFormDisplay" (didDismiss)="closeForm()">
+    <ng-template>
+      <!-- Top Bar with Close Button -->
+      <ion-header translucent>
+        <ion-toolbar color="primary">
+          <ion-title>{{ addFormDisplay ? 'Add Member' : 'Edit Member' }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeForm()">Close</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <!-- Form Content -->
+      <ion-content>
+        <form [formGroup]="addFormDisplay ? addForm : editForm" (ngSubmit)="onSubmit(addFormDisplay ? 'add' : 'edit')"
+          class="edit_form">
+          <ion-list>
+
+            <!-- Name -->
+            <ion-item>
+              <ion-label position="stacked">Name</ion-label>
+              <ion-input type="text" formControlName="name" placeholder="Name"></ion-input>
+            </ion-item>
+            <div *ngIf="(addFormDisplay ? addForm.get('name') : editForm.get('name'))?.touched &&
+                     (addFormDisplay ? addForm.get('name') : editForm.get('name'))?.invalid" class="errormessage">Name
+              is required.</div>
+
+            <!-- Job Title -->
+            <ion-item>
+              <ion-label position="stacked">Job Title</ion-label>
+              <ion-input type="text" formControlName="jobTitle" placeholder="Job Title"></ion-input>
+            </ion-item>
+            <div *ngIf="(addFormDisplay ? addForm.get('jobTitle') : editForm.get('jobTitle'))?.touched &&
+                     (addFormDisplay ? addForm.get('jobTitle') : editForm.get('jobTitle'))?.invalid"
+              class="errormessage">Job Title is required.</div>
+
+            <!-- Department -->
+            <ion-item>
+              <ion-label position="stacked">Department</ion-label>
+              <ion-select formControlName="departmentId" placeholder="Select a department">
+                <ion-select-option *ngFor="let dept of departments" [value]="dept.id">{{ dept.name
+                  }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <div *ngIf="(addFormDisplay ? addForm.get('departmentId') : editForm.get('departmentId'))?.touched &&
+                     (addFormDisplay ? addForm.get('departmentId') : editForm.get('departmentId'))?.invalid"
+              class="errormessage">Department is required.</div>
+
+            <!-- Email -->
+            <ion-item>
+              <ion-label position="stacked">Email</ion-label>
+              <ion-input type="email" formControlName="email" placeholder="Email"></ion-input>
+            </ion-item>
+            <div *ngIf="(addFormDisplay ? addForm.get('email') : editForm.get('email'))?.touched &&
+                     (addFormDisplay ? addForm.get('email') : editForm.get('email'))?.hasError('required')"
+              class="errormessage">Email is required.</div>
+            <div *ngIf="(addFormDisplay ? addForm.get('email') : editForm.get('email'))?.touched &&
+                     (addFormDisplay ? addForm.get('email') : editForm.get('email'))?.hasError('email')"
+              class="errormessage">Valid email format is required.</div>
+
+            <!-- Phone -->
+            <ion-item>
+              <ion-label position="stacked">Phone</ion-label>
+              <ion-input type="text" formControlName="phone" placeholder="Phone"></ion-input>
+            </ion-item>
+            <div *ngIf="(addFormDisplay ? addForm.get('phone') : editForm.get('phone'))?.touched &&
+                     (addFormDisplay ? addForm.get('phone') : editForm.get('phone'))?.invalid" class="errormessage">
+              Phone is required.</div>
+
+          </ion-list>
+        </form>
+      </ion-content>
+
+      <!-- Bottom Action Buttons -->
+      <ion-footer>
+        <ion-toolbar>
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <ion-button expand="block" (click)="onSubmit(addFormDisplay ? 'add' : 'edit')">Save</ion-button>
+              </ion-col>
+              <ion-col>
+                <ion-button expand="block" fill="outline" color="medium"
+                  (click)="resetForm(addFormDisplay ? 'add' : 'edit')">Reset</ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-toolbar>
+      </ion-footer>
+    </ng-template>
+  </ion-modal>
+
+
+</ion-content>
